@@ -1,0 +1,419 @@
+:root {
+    --bg-color: #05020d;       /* Exact Ultra-Dark Velvet Violet */
+    --card-bg: rgba(13, 10, 28, 0.45); /* Exact Translucent Dark Tint */
+    --text-primary: #ffffff;   /* Solid Crisp White */
+    --text-secondary: #9da0c2; /* Lavish Light Violet Grey */
+    --accent-color: #9333ea;   /* Rich Neon Violet/Purple */
+    --btn-gradient: linear-gradient(135deg, #a855f7, #6366f1); /* Gradient for Buttons */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.7;
+    scroll-behavior: smooth;
+    font-size: 19px;
+    overflow-x: hidden; /* Canvas elements wrap hone ke liye */
+    position: relative;
+}
+
+/* Background Dynamic Mesh Glowing Elements */
+.glow-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px); /* Ultra high blur for exact gradient merge */
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+.top-left-blob {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, transparent 70%);
+    top: -100px;
+    left: -200px;
+}
+
+.mid-right-blob {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.25) 0%, transparent 75%);
+    top: 35%;
+    right: -250px;
+}
+
+.bottom-left-blob {
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+    bottom: -100px;
+    left: -150px;
+}
+
+/* Navbar Layout */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: rgba(5, 2, 13, 0.8);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.navbar .logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.navbar .logo span {
+    color: #a855f7;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 18px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--text-primary);
+}
+
+/* Hero Content Area */
+.hero-section {
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 68px; 
+    font-weight: 800;
+    margin-bottom: 25px;
+    letter-spacing: -1.5px;
+}
+
+.hero-content .highlight {
+    background: linear-gradient(to right, #ffffff, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    font-size: 26px;
+    color: var(--text-secondary);
+    margin-bottom: 45px;
+    font-weight: 500;
+}
+
+/* Buttons style as in the image provided */
+.hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 14px 34px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    font-size: 16px;
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+}
+
+.primary-btn {
+    background: var(--btn-gradient);
+    color: white;
+    box-shadow: 0 4px 25px rgba(168, 85, 247, 0.4);
+    border: none;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(168, 85, 247, 0.6);
+}
+
+.secondary-btn {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* General Layout Structural Rules */
+.section {
+    padding: 110px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.underline {
+    width: 65px;
+    height: 4px;
+    background: var(--btn-gradient); /* Exact gradient line */
+    margin: 0 auto 55px auto;
+    border-radius: 10px;
+}
+
+.section p {
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+    color: var(--text-secondary);
+    font-size: 22px;
+}
+
+/* Exact Card Design from Image Structure */
+.projects-grid, .skills-grid {
+    display: grid;
+    gap: 35px;
+    text-align: left;
+}
+
+.projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+}
+
+.skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.project-card, .skill-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px); /* Perfect glass effect */
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    padding: 45px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skill-card {
+    padding: 35px 25px;
+    min-height: 110px;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.project-card:hover, .skill-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+    background: rgba(22, 16, 48, 0.65);
+}
+
+.project-tag {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #c084fc; /* Bright neon tint */
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.project-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.project-card p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin: 0 0 35px 0;
+    line-height: 1.7;
+}
+
+.project-tech {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.project-tech span {
+    background: rgba(168, 85, 247, 0.12); /* Exact dynamic tag fill */
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e9d5ff;
+}
+
+/* Dots Setup */
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.python { background-color: #3776ab; box-shadow: 0 0 10px #3776ab; }
+.java { background-color: #f89820; box-shadow: 0 0 10px #f89820; }
+.cpp { background-color: #00599c; box-shadow: 0 0 10px #00599c; }
+.logic { background-color: #00b4d8; box-shadow: 0 0 10px #00b4d8; }
+.tool { background-color: #007acc; box-shadow: 0 0 10px #007acc; }
+.git { background-color: #f05032; box-shadow: 0 0 10px #f05032; }
+
+/* Contact Section Buttons */
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-btn {
+    padding: 14px 35px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    color: white;
+    transition: all 0.2s;
+}
+
+.linkedin { background: var(--btn-gradient); }
+.email { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+.email:hover { background: rgba(255,255,255,0.08); }
+
+.footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    border-top: 1px solid rgba(255,255,255,0.02);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 44px;
+    }
+
+    .hero-content p {
+        font-size: 20px;
+    }
+
+    .section h2 {
+        font-size: 34px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-btn {
+        width: 100%;
+        text-align: center;
+        max-width: 300px;
+    }
+}
+/* Internet Image Setup with Layering Glow */
+.hero-image-container {
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+.profile-img {
+    width: 170px;  /* Photo size */
+    height: 170px; 
+    border-radius: 50%; /* Perfect circle look */
+    object-fit: cover;  /* No stretching */
+    border: 2px solid rgba(168, 85, 247, 0.5); /* Soft purple border */
+    position: relative;
+    z-index: 2; /* Image upar rahegi */
+}
+
+/* Photo ke piche dusri layer (Glow effect) */
+.hero-image-container::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 182px;
+    height: 182px;
+    background: var(--btn-gradient); /* Background layout gradient */
+    border-radius: 50%;
+    z-index: 1; /* Ye photo ke piche chupi rahegi */
+    opacity: 0.6;
+    filter: blur(12px); /* Blur back shadow */
+}
+/* Card Images Perfect Proportional Fitting */
+.card-img {
+    width: 100%;
+    height: 220px;       /* Ek perfect standard height balanced layouts ke liye */
+    object-fit: cover;   /* Image ka aspect ratio khrab nahi hone dega */
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Rounded Glow Badge */
+.badge {
+    background: rgba(168, 85, 247, 0.12);
+    color: #c084fc;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 25px;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    letter-spacing: 0.5px;
+    font-family: 'Outfit', sans-serif;
+    backdrop-filter: blur(8px);
+}
